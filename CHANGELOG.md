@@ -2,6 +2,16 @@
 
 All notable changes to PromptShield are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [1.2.0] — 2026-12-07
+
+### Added
+- **Security console**: rebuilt dashboard with Lucide icons (bundled, works offline), light/dark themes, collapsible panels with remembered state, sidebar navigation and a mobile layout.
+  - Playground for user messages, retrieved documents and model answers: risk meter with thresholds, signal list, highlighted poisoned sentence, protected strings, PII switch, Copy as cURL, Ctrl+Enter.
+  - **Red-Team Arena**: keyword blocklist vs PromptShield on a built-in suite, per-obfuscation bars, filterable/searchable results with expandable rows, JSON export.
+  - Live events with stage/action filters, search and pause; research-benchmark panel; API panel with copyable cURL.
+- `POST /v1/redteam/run`, `GET /v1/redteam/mutations`, `GET /v1/benchmark` (bundled `models/benchmark_summary.json`).
+- `promptshield/redteam.py` (built-in attack suite); 2 new tests (41 total).
+
 ## [1.1.0] — 2026-12-07
 
 ### Added

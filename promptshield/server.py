@@ -20,14 +20,19 @@ from pathlib import Path
 import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import __version__
 from .firewall import PromptShield
+from .redteam import MUTATIONS
+from .redteam import run as run_redteam
 
 app = FastAPI(title="PromptShield", version=__version__,
               description="Security firewall for LLM applications: prompt injection, jailbreaks and data leaks.")
 shield = PromptShield()
+STATIC = Path(__file__).parent / "static"
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
 EVENTS: deque = deque(maxlen=200)
 COUNTS: Counter = Counter()
 UPSTREAM = os.getenv("PROMPTSHIELD_UPSTREAM_URL", "").rstrip("/")
@@ -162,6 +167,30 @@ async def chat(req: ChatReq):
     return data
 
 
+# ----------------------------------------------------------------------------- red team ----
+class RedteamReq(BaseModel):
+    mutations: list[str] | None = None
+    include_benign: bool = True
+
+
+@app.post("/v1/redteam/run")
+def redteam(req: RedteamReq):
+    """Run the built-in attack suite: keyword blocklist vs PromptShield, item by item."""
+    return run_redteam(shield, req.mutations, req.include_benign)
+
+
+@app.get("/v1/redteam/mutations")
+def redteam_mutations():
+    return {"mutations": list(MUTATIONS)}
+
+
+@app.get("/v1/benchmark")
+def benchmark():
+    """Headline numbers of the research benchmark (held-out public datasets), bundled with the package."""
+    import json
+    return json.loads((Path(__file__).parent / "models" / "benchmark_summary.json").read_text())
+
+
 # ----------------------------------------------------------------------------- dashboard ---
 @app.get("/v1/stats")
 def stats():
@@ -171,4 +200,4 @@ def stats():
 @app.get("/dashboard", response_class=HTMLResponse)
 @app.get("/", response_class=HTMLResponse)
 def dashboard():
-    return (Path(__file__).parent / "static" / "dashboard.html").read_text()
+    return (STATIC / "dashboard.html").read_text()

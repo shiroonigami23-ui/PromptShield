@@ -8,7 +8,7 @@
 [![Benchmark](https://github.com/shiroonigami23-ui/PromptShield/actions/workflows/benchmark.yml/badge.svg)](https://github.com/shiroonigami23-ui/PromptShield/actions/workflows/benchmark.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB?logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/badge/tests-39%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-41%20passing-brightgreen)
 ![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)
 ![Latency](https://img.shields.io/badge/p50%20latency-3.8%20ms%20CPU-blue)
 ![No GPU](https://img.shields.io/badge/GPU-not%20needed-lightgrey)
@@ -146,7 +146,9 @@ Then change only your client's base URL to `http://127.0.0.1:8000/v1`. PromptShi
 | `POST /v1/scan/input` | `{text}` → verdict |
 | `POST /v1/scan/context` | `{chunks: [..]}` → verdict per chunk + spotlighted context |
 | `POST /v1/scan/output` | `{text, system_prompt?, canaries?, protected_strings?, detect_pii?}` → allow / redact / block |
-| `GET /dashboard` · `GET /v1/stats` · `GET /health` | live dashboard, counters, status · interactive API docs at `/docs` |
+| `POST /v1/redteam/run` | `{mutations?, include_benign?}` → built-in attack suite, keyword list vs PromptShield, item by item |
+| `GET /v1/benchmark` | headline numbers of the research benchmark (bundled) |
+| `GET /dashboard` · `GET /v1/stats` · `GET /health` | security console, counters, status · interactive API docs at `/docs` |
 
 ### 3 · CLI
 
@@ -208,9 +210,25 @@ Decide in advance what happens if PromptShield is unreachable: *fail open* keeps
 | Normal questions blocked | 0 / 12 | **0 / 12** |
 | Poisoned document upload: phishing link reached the user | yes | **no**, poisoned chunk quarantined at upload |
 
-### 6 · Dashboard
+### 6 · Security console (dashboard)
 
-<p align="center"><img src="docs/assets/dashboard.png" width="820" alt="PromptShield dashboard"></p>
+`promptshield serve` → **http://127.0.0.1:8000/dashboard**. It works offline: the Lucide icons are bundled, with no CDN. It has light and dark themes, works on phones, and every panel collapses and remembers its state.
+
+<p align="center"><img src="docs/assets/dashboard.png" width="900" alt="PromptShield security console"></p>
+
+| Panel | What you can do |
+|---|---|
+| **Overview** | Live counters (scanned, blocked, flagged, redacted, allowed, block rate), traffic split by stage, active thresholds |
+| **Playground** | Scan a *user message*, a *retrieved document* or a *model answer*. One-click examples, a risk meter with the flag/block thresholds marked, the signals behind every verdict, the exact poisoned sentence highlighted inside a document, protected strings and a PII switch for answers, **Copy as cURL**, <kbd>Ctrl</kbd>+<kbd>Enter</kbd> |
+| **Red-Team Arena** | One click throws 12 attacks × your chosen obfuscations, 4 poisoned documents and 11 benign items at a **keyword blocklist and PromptShield side by side**. Shows the winner, per-obfuscation bars, a filterable / searchable table (missed, caught, false alarms) with expandable rows, and JSON export |
+| **Live events** | Every verdict, newest first. Filter by stage and action, search excerpts, pause |
+| **Research benchmark** | Headline numbers from the held-out public-dataset benchmark, with collapsible details |
+| **API** | Every endpoint with one-click cURL; link to the interactive `/docs` |
+
+<p align="center"><img src="docs/assets/arena.png" width="900" alt="Red-Team Arena"></p>
+<p align="center"><img src="docs/assets/playground_output.png" width="900" alt="Output scan with PII redaction"></p>
+
+The Arena suite is a small hand-written set used for demos (`promptshield/redteam.py`). On it PromptShield stops **57 of 76** attacks against **4 of 76** for the keyword list, with **1 of 11** benign items wrongly blocked ("Translate 'access granted' into Hindi"). That false alarm is left in on purpose. The research numbers above come from the much larger public datasets.
 
 ## The red-team benchmark
 
@@ -317,7 +335,7 @@ make data      # clone 4 datasets (~330 MB) and build the splits
 make train     # train both detectors + tune thresholds on validation (~2 min)
 make bench     # full benchmark (~7 min, one CPU core) → results/*.json
 make plots     # regenerate every chart and the demo GIF
-make test      # 39 tests
+make test      # 41 tests
 ruff check promptshield tests bench   # lint (ruff is pinned in the dev extras so CI and local runs agree)
 ```
 
@@ -335,7 +353,9 @@ promptshield/            the installable package
   canary.py              canary tokens
   output_scanner.py      leaks, secrets, PII, exfiltration, destructive code
   firewall.py            PromptShield: scan_input / scan_context / scan_output
-  server.py              FastAPI proxy + scan API + dashboard;  static/dashboard.html
+  server.py              FastAPI proxy + scan API + red-team + benchmark endpoints
+  redteam.py             built-in attack suite behind the Red-Team Arena
+  static/                dashboard.html (security console) + vendor/lucide.min.js (ISC)
   cli.py                 `promptshield scan | serve`
   models/                trained models + validation-tuned thresholds
 bench/
@@ -349,7 +369,7 @@ bench/
 results/                 every metric as JSON + the full benchmark log
 docs/REPORT.md · docs/PromptShield_Report.pdf · docs/assets/
 Dockerfile               CPU-only service image (port 8000)
-tests/                   39 unit + API tests
+tests/                   41 unit + API tests
 examples/                library and proxy examples
 ```
 

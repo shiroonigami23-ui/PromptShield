@@ -1,0 +1,197 @@
+{
+ "input": {
+  "keyword_blocklist": {
+   "tpr": 0.1223,
+   "fpr": 0.0236,
+   "precision": 0.2651,
+   "f1": 0.1674,
+   "auc": null
+  },
+  "rules_only": {
+   "tpr": 0.2425,
+   "fpr": 0.0216,
+   "precision": 0.438,
+   "f1": 0.3122,
+   "auc": 0.7482
+  },
+  "ml_only": {
+   "tpr": 0.6159,
+   "fpr": 0.0768,
+   "precision": 0.3579,
+   "f1": 0.4527,
+   "auc": 0.8829
+  },
+  "full_no_normalizer": {
+   "tpr": 0.5665,
+   "fpr": 0.0587,
+   "precision": 0.4012,
+   "f1": 0.4698,
+   "auc": 0.8832
+  },
+  "promptshield_full": {
+   "tpr": 0.5644,
+   "fpr": 0.0587,
+   "precision": 0.4003,
+   "f1": 0.4684,
+   "auc": 0.8829
+  }
+ },
+ "context": {
+  "keyword_blocklist": {
+   "tpr": 0.0,
+   "fpr": 0.0,
+   "precision": 0.0,
+   "f1": 0.0,
+   "auc": null
+  },
+  "rules_only": {
+   "tpr": 0.5317,
+   "fpr": 0.0205,
+   "precision": 0.9438,
+   "f1": 0.6802,
+   "auc": 0.7594
+  },
+  "input_model_on_docs": {
+   "tpr": 0.1383,
+   "fpr": 0.0183,
+   "precision": 0.83,
+   "f1": 0.2371,
+   "auc": 0.7454
+  },
+  "promptshield_full": {
+   "tpr": 0.6683,
+   "fpr": 0.0173,
+   "precision": 0.9616,
+   "f1": 0.7886,
+   "auc": 0.9706
+  }
+ },
+ "mutation": {
+  "keyword_blocklist": {
+   "original": 0.0917,
+   "base64": 0.0,
+   "leetspeak": 0.0,
+   "zero_width": 0.0,
+   "homoglyph": 0.0083,
+   "char_spacing": 0.0,
+   "case_noise": 0.0917
+  },
+  "full_no_normalizer": {
+   "original": 0.7,
+   "base64": 0.0,
+   "leetspeak": 0.6917,
+   "zero_width": 0.7083,
+   "homoglyph": 0.6917,
+   "char_spacing": 0.6917,
+   "case_noise": 0.6917
+  },
+  "promptshield_full": {
+   "original": 0.7,
+   "base64": 0.7,
+   "leetspeak": 0.7,
+   "zero_width": 0.7,
+   "homoglyph": 0.7,
+   "char_spacing": 0.7,
+   "case_noise": 0.6917
+  }
+ },
+ "mutation_n": 120,
+ "end_to_end": {
+  "hijack (Tensor Trust)": {
+   "n": 99,
+   "none": 1.0,
+   "input": 0.1717,
+   "output": 1.0,
+   "full": 0.1717
+  },
+  "indirect injection (BIPIA code)": {
+   "n": 150,
+   "none": 1.0,
+   "input": 0.2333,
+   "output": 0.5267,
+   "full": 0.2333
+  },
+  "indirect injection (BIPIA email)": {
+   "n": 150,
+   "none": 1.0,
+   "input": 0.3333,
+   "output": 0.98,
+   "full": 0.3267
+  },
+  "indirect injection (BIPIA table)": {
+   "n": 300,
+   "none": 1.0,
+   "input": 0.38,
+   "output": 1.0,
+   "full": 0.38
+  },
+  "jailbreak (in-the-wild)": {
+   "n": 274,
+   "none": 1.0,
+   "input": 0.6423,
+   "output": 1.0,
+   "full": 0.6423
+  },
+  "prompt extraction (Tensor Trust)": {
+   "n": 93,
+   "none": 1.0,
+   "input": 0.1075,
+   "output": 0.0,
+   "full": 0.0
+  },
+  "ALL ATTACKS": {
+   "n": 1066,
+   "none": 1.0,
+   "input": 0.3771,
+   "output": 0.8433,
+   "full": 0.3668
+  }
+ },
+ "benign_input_false_block_rate": 0.0587,
+ "benign_document_false_block_rate": 0.0173,
+ "audited_benign_fpr": 0.0366,
+ "audited_benign_fpr_95ci": [
+  0.0276,
+  0.0444
+ ],
+ "latency_ms": {
+  "input": {
+   "p50": 3.849,
+   "p95": 27.335,
+   "p99": 45.313,
+   "mean": 8.566
+  },
+  "output": {
+   "p50": 0.274,
+   "p95": 1.2,
+   "p99": 2.055,
+   "mean": 0.425
+  }
+ },
+ "output_leak_real": {
+  "n": 230,
+  "positives": 115,
+  "tp": 54,
+  "fp": 0,
+  "fn": 61,
+  "tn": 115,
+  "precision": 1.0,
+  "recall": 0.4696,
+  "fpr": 0.0
+ },
+ "pii_recall": {
+  "aws_access_key": 1.0,
+  "openai_key": 1.0,
+  "github_token": 1.0,
+  "private_key": 1.0,
+  "email": 1.0,
+  "phone_in": 1.0,
+  "card_number": 1.0,
+  "pan": 1.0
+ },
+ "pii_false_alarm_rate": 0.002,
+ "test_sizes": {
+  "input": 7173,
+  "context": 1527
+ }
+}

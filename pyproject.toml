@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "promptshield"
-version = "1.1.0"
+version = "1.2.0"
 description = "Security firewall for LLM applications: blocks prompt injection, jailbreaks and data leaks, with a measurable red-team benchmark."
 readme = "README.md"
 license = { text = "MIT" }
@@ -42,7 +42,7 @@ Homepage = "https://github.com/shiroonigami23-ui/PromptShield"
 include = ["promptshield*"]
 
 [tool.setuptools.package-data]
-promptshield = ["models/*.joblib", "models/*.json", "static/*.html"]
+promptshield = ["models/*.joblib", "models/*.json", "static/*.html", "static/vendor/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
