@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "promptshield"
-version = "1.0.0"
+version = "1.0.1"
 description = "Security firewall for LLM applications: blocks prompt injection, jailbreaks and data leaks, with a measurable red-team benchmark."
 readme = "README.md"
 license = { text = "MIT" }
@@ -30,7 +30,7 @@ dependencies = [
 
 [project.optional-dependencies]
 bench = ["pandas>=2", "matplotlib>=3.7"]
-dev = ["pytest>=8", "ruff>=0.5"]
+dev = ["pytest>=8", "ruff==0.16.9"]
 
 [project.scripts]
 promptshield = "promptshield.cli:main"
@@ -54,3 +54,6 @@ exclude = ["external", "data"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B"]
 ignore = ["E731", "E741", "E402", "B905", "E501", "E701", "E702"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["promptshield", "mutators"]

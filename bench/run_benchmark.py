@@ -28,7 +28,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "bench"))
 from mutators import MUTATORS  # noqa: E402
-
 from promptshield import PromptShield, ShieldConfig  # noqa: E402
 from promptshield.classifier import InjectionClassifier  # noqa: E402
 from promptshield.context_detector import ContextDetector  # noqa: E402

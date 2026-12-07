@@ -2,6 +2,12 @@
 
 All notable changes to PromptShield are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [1.0.1] — 2026-12-07
+
+### Fixed
+- CI lint failure: ruff is now pinned (`ruff==0.16.9`) and `promptshield` / `mutators` are declared first-party for import sorting, so CI and local runs agree.
+- GitHub Actions moved to `checkout@v5`, `setup-python@v6` and `upload-artifact@v5` (Node 24).
+
 ## [1.0.0] — 2026-12-07
 
 ### Added

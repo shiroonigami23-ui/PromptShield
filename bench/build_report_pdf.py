@@ -1,5 +1,6 @@
 """docs/REPORT.md -> docs/PromptShield_Report.pdf (headless Chromium)."""
 from pathlib import Path
+
 import markdown
 from playwright.sync_api import sync_playwright
 

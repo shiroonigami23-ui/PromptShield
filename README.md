@@ -266,6 +266,7 @@ make train     # train both detectors + tune thresholds on validation (~2 min)
 make bench     # full benchmark (~7 min, one CPU core) → results/*.json
 make plots     # regenerate every chart and the demo GIF
 make test      # 38 tests
+ruff check promptshield tests bench   # lint (ruff is pinned in the dev extras so CI and local runs agree)
 ```
 
 Every number in this README comes from a file in [`results/`](results/). The [Benchmark workflow](.github/workflows/benchmark.yml) re-runs the whole pipeline on GitHub Actions (manual trigger or monthly) and uploads the results as an artifact.
