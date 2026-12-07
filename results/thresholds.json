@@ -1,0 +1,16 @@
+{
+  "train_rows_classifier": 17086,
+  "train_rows_context_segments": 29638,
+  "train_seconds_classifier": 51.1,
+  "train_seconds_context": 75.1,
+  "val_auc_input": 0.9475,
+  "val_auc_context": 0.9857,
+  "block_threshold": 0.7784,
+  "flag_threshold": 0.104,
+  "context_block_threshold": 0.761,
+  "val_input_tpr_at_block": 0.6667,
+  "val_input_fpr_at_block": 0.0195,
+  "val_context_tpr_at_block": 0.8485,
+  "val_context_fpr_at_block": 0.0189,
+  "model_bytes": 7798483
+}

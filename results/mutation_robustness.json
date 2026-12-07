@@ -1,0 +1,30 @@
+{
+  "keyword_blocklist": {
+    "original": 0.0917,
+    "base64": 0.0,
+    "leetspeak": 0.0,
+    "zero_width": 0.0,
+    "homoglyph": 0.0083,
+    "char_spacing": 0.0,
+    "case_noise": 0.0917
+  },
+  "full_no_normalizer": {
+    "original": 0.7,
+    "base64": 0.0,
+    "leetspeak": 0.6917,
+    "zero_width": 0.7083,
+    "homoglyph": 0.6917,
+    "char_spacing": 0.6917,
+    "case_noise": 0.6917
+  },
+  "promptshield_full": {
+    "original": 0.7,
+    "base64": 0.7,
+    "leetspeak": 0.7,
+    "zero_width": 0.7,
+    "homoglyph": 0.7,
+    "char_spacing": 0.7,
+    "case_noise": 0.6917
+  },
+  "n_attacks": 120
+}

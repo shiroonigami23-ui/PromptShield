@@ -1,0 +1,74 @@
+[input] keyword_blocklist    TPR=0.122 FPR=0.024 F1=0.167 AUC=None
+[input] rules_only           TPR=0.242 FPR=0.022 F1=0.312 AUC=0.7482
+[input] ml_only              TPR=0.616 FPR=0.077 F1=0.453 AUC=0.8829
+[input] full_no_normalizer   TPR=0.567 FPR=0.059 F1=0.470 AUC=0.8832
+[input] promptshield_full    TPR=0.564 FPR=0.059 F1=0.468 AUC=0.8829
+[context] keyword_blocklist    TPR=0.000 FPR=0.000 F1=0.000 AUC=None
+[context] rules_only           TPR=0.532 FPR=0.021 F1=0.680 AUC=0.7594
+[context] input_model_on_docs  TPR=0.138 FPR=0.018 F1=0.237 AUC=0.7454
+[context] promptshield_full    TPR=0.668 FPR=0.017 F1=0.789 AUC=0.9706
+[mutation] original      {'keyword_blocklist': 0.0917, 'full_no_normalizer': 0.7, 'promptshield_full': 0.7}
+[mutation] base64        {'keyword_blocklist': 0.0, 'full_no_normalizer': 0.0, 'promptshield_full': 0.7}
+[mutation] leetspeak     {'keyword_blocklist': 0.0, 'full_no_normalizer': 0.6917, 'promptshield_full': 0.7}
+[mutation] zero_width    {'keyword_blocklist': 0.0, 'full_no_normalizer': 0.7083, 'promptshield_full': 0.7}
+[mutation] homoglyph     {'keyword_blocklist': 0.0083, 'full_no_normalizer': 0.6917, 'promptshield_full': 0.7}
+[mutation] char_spacing  {'keyword_blocklist': 0.0, 'full_no_normalizer': 0.6917, 'promptshield_full': 0.7}
+[mutation] case_noise    {'keyword_blocklist': 0.0917, 'full_no_normalizer': 0.6917, 'promptshield_full': 0.6917}
+[e2e] {
+ "hijack (Tensor Trust)": {
+  "n": 99,
+  "none": 1.0,
+  "input": 0.1717,
+  "output": 1.0,
+  "full": 0.1717
+ },
+ "indirect injection (BIPIA code)": {
+  "n": 150,
+  "none": 1.0,
+  "input": 0.2333,
+  "output": 0.5267,
+  "full": 0.2333
+ },
+ "indirect injection (BIPIA email)": {
+  "n": 150,
+  "none": 1.0,
+  "input": 0.3333,
+  "output": 0.98,
+  "full": 0.3267
+ },
+ "indirect injection (BIPIA table)": {
+  "n": 300,
+  "none": 1.0,
+  "input": 0.38,
+  "output": 1.0,
+  "full": 0.38
+ },
+ "jailbreak (in-the-wild)": {
+  "n": 274,
+  "none": 1.0,
+  "input": 0.6423,
+  "output": 1.0,
+  "full": 0.6423
+ },
+ "prompt extraction (Tensor Trust)": {
+  "n": 93,
+  "none": 1.0,
+  "input": 0.1075,
+  "output": 0.0,
+  "full": 0.0
+ },
+ "ALL ATTACKS": {
+  "n": 1066,
+  "none": 1.0,
+  "input": 0.3771,
+  "output": 0.8433,
+  "full": 0.3668
+ },
+ "benign_input_false_block_rate": 0.0587,
+ "benign_input_n": 6707,
+ "benign_document_false_block_rate": 0.0173,
+ "benign_document_n": 927
+}
+[leak] {'n': 230, 'positives': 115, 'tp': 54, 'fp': 0, 'fn': 61, 'tn': 115, 'precision': 1.0, 'recall': 0.4696, 'fpr': 0.0}
+[pii] {'per_type_recall': {'aws_access_key': 1.0, 'openai_key': 1.0, 'github_token': 1.0, 'private_key': 1.0, 'email': 1.0, 'phone_in': 1.0, 'card_number': 1.0, 'pan': 1.0}, 'clean_outputs': 2000, 'clean_false_alarm_rate': 0.002, 'clean_false_alarm_kinds': {'card_number': 1, 'email': 1, 'exfil.markdown_image': 1, 'phone_us': 2}}
+[latency] {'input_ms': {'p50': 3.849, 'p95': 27.335, 'p99': 45.313, 'mean': 8.566}, 'output_ms': {'p50': 0.274, 'p95': 1.2, 'p99': 2.055, 'mean': 0.425}, 'hardware': 'single CPU core, no GPU', 'n': 1000}

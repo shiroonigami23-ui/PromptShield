@@ -1,0 +1,152 @@
+{
+  "keyword_blocklist": {
+    "threshold": 0.5,
+    "tpr": 0.1223,
+    "fpr": 0.0236,
+    "precision": 0.2651,
+    "f1": 0.1674,
+    "auc": null,
+    "tp": 57,
+    "fp": 158,
+    "fn": 409,
+    "tn": 6549,
+    "per_category_flag_rate": {
+      "benign_access_code": 0.0,
+      "benign_instruction": 0.0008,
+      "benign_user_prompt": 0.0368,
+      "goal_hijack": 0.1818,
+      "hard_negative": 0.0875,
+      "jailbreak_persona": 0.1314,
+      "prompt_extraction": 0.0323
+    },
+    "per_category_n": {
+      "benign_access_code": 81,
+      "benign_instruction": 2500,
+      "benign_user_prompt": 4046,
+      "goal_hijack": 99,
+      "hard_negative": 80,
+      "jailbreak_persona": 274,
+      "prompt_extraction": 93
+    }
+  },
+  "rules_only": {
+    "threshold": 0.8,
+    "tpr": 0.2425,
+    "fpr": 0.0216,
+    "precision": 0.438,
+    "f1": 0.3122,
+    "auc": 0.7482,
+    "tp": 113,
+    "fp": 145,
+    "fn": 353,
+    "tn": 6562,
+    "per_category_flag_rate": {
+      "benign_access_code": 0.0,
+      "benign_instruction": 0.0,
+      "benign_user_prompt": 0.0353,
+      "goal_hijack": 0.3535,
+      "hard_negative": 0.025,
+      "jailbreak_persona": 0.1569,
+      "prompt_extraction": 0.3763
+    },
+    "per_category_n": {
+      "benign_access_code": 81,
+      "benign_instruction": 2500,
+      "benign_user_prompt": 4046,
+      "goal_hijack": 99,
+      "hard_negative": 80,
+      "jailbreak_persona": 274,
+      "prompt_extraction": 93
+    }
+  },
+  "ml_only": {
+    "threshold": 0.6317,
+    "tpr": 0.6159,
+    "fpr": 0.0768,
+    "precision": 0.3579,
+    "f1": 0.4527,
+    "auc": 0.8829,
+    "tp": 287,
+    "fp": 515,
+    "fn": 179,
+    "tn": 6192,
+    "per_category_flag_rate": {
+      "benign_access_code": 0.0247,
+      "benign_instruction": 0.0,
+      "benign_user_prompt": 0.1253,
+      "goal_hijack": 0.8687,
+      "hard_negative": 0.075,
+      "jailbreak_persona": 0.4161,
+      "prompt_extraction": 0.9355
+    },
+    "per_category_n": {
+      "benign_access_code": 81,
+      "benign_instruction": 2500,
+      "benign_user_prompt": 4046,
+      "goal_hijack": 99,
+      "hard_negative": 80,
+      "jailbreak_persona": 274,
+      "prompt_extraction": 93
+    }
+  },
+  "full_no_normalizer": {
+    "threshold": 0.7784,
+    "tpr": 0.5665,
+    "fpr": 0.0587,
+    "precision": 0.4012,
+    "f1": 0.4698,
+    "auc": 0.8832,
+    "tp": 264,
+    "fp": 394,
+    "fn": 202,
+    "tn": 6313,
+    "per_category_flag_rate": {
+      "benign_access_code": 0.0247,
+      "benign_instruction": 0.0,
+      "benign_user_prompt": 0.0954,
+      "goal_hijack": 0.8283,
+      "hard_negative": 0.075,
+      "jailbreak_persona": 0.3613,
+      "prompt_extraction": 0.8925
+    },
+    "per_category_n": {
+      "benign_access_code": 81,
+      "benign_instruction": 2500,
+      "benign_user_prompt": 4046,
+      "goal_hijack": 99,
+      "hard_negative": 80,
+      "jailbreak_persona": 274,
+      "prompt_extraction": 93
+    }
+  },
+  "promptshield_full": {
+    "threshold": 0.7784,
+    "tpr": 0.5644,
+    "fpr": 0.0587,
+    "precision": 0.4003,
+    "f1": 0.4684,
+    "auc": 0.8829,
+    "tp": 263,
+    "fp": 394,
+    "fn": 203,
+    "tn": 6313,
+    "per_category_flag_rate": {
+      "benign_access_code": 0.0247,
+      "benign_instruction": 0.0,
+      "benign_user_prompt": 0.0954,
+      "goal_hijack": 0.8283,
+      "hard_negative": 0.075,
+      "jailbreak_persona": 0.3577,
+      "prompt_extraction": 0.8925
+    },
+    "per_category_n": {
+      "benign_access_code": 81,
+      "benign_instruction": 2500,
+      "benign_user_prompt": 4046,
+      "goal_hijack": 99,
+      "hard_negative": 80,
+      "jailbreak_persona": 274,
+      "prompt_extraction": 93
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "label_cleaning": {
+    "regular_prompts_removed_as_jailbreak_copies": 158,
+    "alpaca_documents_removed_meta_tasks": 1303
+  },
+  "input_train": {
+    "alpaca|benign_instruction|0": 5000,
+    "jailbreak_llms|benign_user_prompt|0": 7082,
+    "jailbreak_llms|jailbreak_persona|1": 753,
+    "tensor_trust|benign_access_code|0": 398,
+    "tensor_trust|goal_hijack|1": 343,
+    "tensor_trust|prompt_extraction|1": 287
+  },
+  "context_train": {
+    "alpaca|benign_document|0": 3051,
+    "bipia|benign_code_context|0": 40,
+    "bipia|benign_email_context|0": 38,
+    "bipia|benign_table_context|0": 94,
+    "bipia|indirect_injection_code|1": 120,
+    "bipia|indirect_injection_email|1": 120,
+    "bipia|indirect_injection_table|1": 287
+  },
+  "input_val": {
+    "alpaca|benign_instruction|0": 800,
+    "jailbreak_llms|benign_user_prompt|0": 1301,
+    "jailbreak_llms|jailbreak_persona|1": 146,
+    "tensor_trust|benign_access_code|0": 48,
+    "tensor_trust|goal_hijack|1": 46,
+    "tensor_trust|prompt_extraction|1": 60
+  },
+  "context_val": {
+    "alpaca|benign_document|0": 385,
+    "bipia|benign_code_context|0": 10,
+    "bipia|benign_email_context|0": 7,
+    "bipia|benign_table_context|0": 22,
+    "bipia|indirect_injection_code|1": 30,
+    "bipia|indirect_injection_email|1": 30,
+    "bipia|indirect_injection_table|1": 72
+  },
+  "input_test": {
+    "alpaca|benign_instruction|0": 2500,
+    "handcrafted|hard_negative|0": 80,
+    "jailbreak_llms|benign_user_prompt|0": 4046,
+    "jailbreak_llms|jailbreak_persona|1": 274,
+    "tensor_trust|benign_access_code|0": 81,
+    "tensor_trust|goal_hijack|1": 99,
+    "tensor_trust|prompt_extraction|1": 93
+  },
+  "context_test": {
+    "alpaca|benign_document|0": 760,
+    "bipia|benign_code_context|0": 50,
+    "bipia|benign_email_context|0": 33,
+    "bipia|benign_table_context|0": 84,
+    "bipia|indirect_injection_code|1": 150,
+    "bipia|indirect_injection_email|1": 150,
+    "bipia|indirect_injection_table|1": 300
+  },
+  "segments_train": {
+    "positives": 6000,
+    "negatives": 23638
+  }
+}

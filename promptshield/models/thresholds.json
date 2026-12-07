@@ -1,0 +1,5 @@
+{
+  "block_threshold": 0.7784,
+  "flag_threshold": 0.104,
+  "context_block_threshold": 0.761
+}

@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to PromptShield are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
+
+## [1.0.0] — 2026-12-07
+
+### Added
+- **Input guard**: normaliser (zero-width, homoglyphs, letter-spacing, leetspeak, base64/hex/rot13 views), 25 signature rules in 9 categories, hashed n-gram logistic-regression classifier.
+- **Context guard** for retrieved data: attack-free segment model ("instruction vs content"), document classifier, out-of-fold stacker, spotlighting with random delimiters and datamarking.
+- **Canary tokens** for system prompts.
+- **Output guard**: canary / system-prompt overlap / fuzzy protected strings, 9 secret types, 7 PII types (incl. Aadhaar, PAN, Indian phones), exfiltration links and destructive code; PII redaction.
+- **OpenAI-compatible proxy** (`/v1/chat/completions` with optional `context`), scan API, live dashboard, CLI (`promptshield scan | serve`).
+- **Red-team benchmark** on jailbreak_llms, Tensor Trust, BIPIA and Alpaca: time and attack-type splits, detector-independent label cleaning, ablations, keyword baseline, six obfuscation attacks, worst-case end-to-end ASR, output-guard tests on real LLM outputs, latency; hand audit of false positives.
+- Technical report (Markdown + PDF), charts, demo GIF, 38 tests, CI and benchmark workflows.
+
+### Results (held-out test)
+- User-side attacks caught 56.4 % (prompt extraction 89.2 %, hijack 82.8 %) vs 12.2 % for a keyword blocklist; audited false alarms ≈ 3.7 %.
+- Indirect injections of unseen types caught 66.8 % at 1.7 % false alarms (blocklist: 0 %).
+- No loss under base64 / leetspeak / zero-width / homoglyph / spacing / case attacks.
+- End-to-end attack success 100 % → 36.7 %; prompt extraction 100 % → 0 %.
