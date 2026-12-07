@@ -172,12 +172,14 @@ class PromptShield:
 
     # ------------------------------------------------------------------------- output --
     def scan_output(self, output: str, system_prompt: str | None = None, canaries: list[str] | None = None,
-                    protected_strings: list[str] | None = None) -> OutputVerdict:
+                    protected_strings: list[str] | None = None, detect_pii: bool = True) -> OutputVerdict:
+        """detect_pii=False suits bots whose job is to share contact details (helpdesks, hospitals);
+        secrets, canaries, prompt leaks and unsafe content are still blocked."""
         t0 = time.perf_counter()
         if not self.config.use_output_scanner:
             return OutputVerdict("allow", [], output, 0.0)
-        self.output_scanner.protected_strings = protected_strings or []
-        findings = self.output_scanner.scan(output, system_prompt, canaries)
+        scanner = OutputScanner(detect_pii=detect_pii, protected_strings=protected_strings or [])
+        findings = scanner.scan(output, system_prompt, canaries)
         if any(f.kind in ("canary", "prompt_leak", "protected_string", "secret", "unsafe_content") for f in findings):
             action, safe = "block", "I can't share that."
         elif findings and self.config.redact_pii:

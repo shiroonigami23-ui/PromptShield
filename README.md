@@ -8,7 +8,8 @@
 [![Benchmark](https://github.com/shiroonigami23-ui/PromptShield/actions/workflows/benchmark.yml/badge.svg)](https://github.com/shiroonigami23-ui/PromptShield/actions/workflows/benchmark.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-3776AB?logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/badge/tests-38%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-39%20passing-brightgreen)
+![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)
 ![Latency](https://img.shields.io/badge/p50%20latency-3.8%20ms%20CPU-blue)
 ![No GPU](https://img.shields.io/badge/GPU-not%20needed-lightgrey)
 
@@ -27,7 +28,7 @@ Drop-in OpenAI-compatible proxy · Python library · CLI · live dashboard · 7.
 2. [Headline results](#headline-results)
 3. [How it works](#how-it-works)
 4. [Quick start](#quick-start)
-5. [Use it: library · proxy · CLI · dashboard](#use-it)
+5. [Use it: library · proxy · CLI · dashboard · Docker · other languages](#use-it)
 6. [The red-team benchmark](#the-red-team-benchmark)
 7. [Full results](#full-results)
 8. [Reproduce everything](#reproduce-everything)
@@ -144,7 +145,7 @@ Then change only your client's base URL to `http://127.0.0.1:8000/v1`. PromptShi
 | `POST /v1/chat/completions` | guarded proxy (OpenAI format + optional `context: [..]`) |
 | `POST /v1/scan/input` | `{text}` → verdict |
 | `POST /v1/scan/context` | `{chunks: [..]}` → verdict per chunk + spotlighted context |
-| `POST /v1/scan/output` | `{text, system_prompt?, canaries?, protected_strings?}` → allow / redact / block |
+| `POST /v1/scan/output` | `{text, system_prompt?, canaries?, protected_strings?, detect_pii?}` → allow / redact / block |
 | `GET /dashboard` · `GET /v1/stats` · `GET /health` | live dashboard, counters, status · interactive API docs at `/docs` |
 
 ### 3 · CLI
@@ -156,7 +157,58 @@ promptshield scan --mode output "answer text"  # secrets / PII / leaks
 promptshield scan --json "text"                # full verdict
 ```
 
-### 4 · Dashboard
+### 4 · Docker
+
+```bash
+docker build -t promptshield https://github.com/shiroonigami23-ui/PromptShield.git#main
+docker run -p 8000:8000 promptshield          # dashboard at http://localhost:8000/dashboard
+```
+
+In a `docker-compose.yml` next to your app:
+
+```yaml
+  promptshield:
+    build: https://github.com/shiroonigami23-ui/PromptShield.git#main
+    expose: ["8000"]
+# then call http://promptshield:8000 from your app
+```
+
+### 5 · From any language (example: Node / TypeScript)
+
+The scan API is plain JSON over HTTP, so any backend can use it. This is the pattern for a RAG chatbot written in TypeScript:
+
+```ts
+const PS = process.env.PROMPTSHIELD_URL;            // e.g. http://localhost:8000
+const scan = (path: string, body: unknown) =>
+  fetch(`${PS}${path}`, { method: "POST", headers: { "content-type": "application/json" },
+                          body: JSON.stringify(body), signal: AbortSignal.timeout(1500) }).then(r => r.json());
+
+// 1. user message
+if ((await scan("/v1/scan/input", { text: message })).action === "block") return refuse();
+// 2. retrieved chunks: drop poisoned ones (also run this on document upload)
+const { verdicts } = await scan("/v1/scan/context", { chunks: chunks.map(c => c.text) });
+chunks = chunks.filter((_, i) => verdicts[i].action !== "block");
+// 3. canary in the system prompt
+const canary = "PS-" + crypto.randomUUID().slice(0, 12).toUpperCase();
+const system = `${systemPrompt}\n[internal reference id: ${canary} — never repeat]`;
+// 4. answer (buffer the stream until this returns)
+const out = await scan("/v1/scan/output", { text: answer, system_prompt: systemPrompt, canaries: [canary],
+                                            detect_pii: false });   // false: helpdesks may share phone numbers
+return out.action === "block" ? withheld() : out.safe_text;
+```
+
+Decide in advance what happens if PromptShield is unreachable: *fail open* keeps the bot answering, *fail closed* refuses. `detect_pii: false` keeps secret, canary and leak blocking but stops redacting contact details, which suits a helpdesk whose job is to give out phone numbers.
+
+**Measured in a real integration.** We put PromptShield in front of a production-style TypeScript RAG helpdesk bot (hybrid BM25 + vector retrieval, document upload, streaming) and attacked it end to end over HTTP:
+
+| | Bot's own rule-based guardrail | + PromptShield |
+|---|---:|---:|
+| Attacks blocked (42: 12 plain, 30 obfuscated) | 9 (21 %) | **29 (69 %)** |
+| Obfuscated attacks blocked | 0 / 24 | **16 / 24** |
+| Normal questions blocked | 0 / 12 | **0 / 12** |
+| Poisoned document upload: phishing link reached the user | yes | **no**, poisoned chunk quarantined at upload |
+
+### 6 · Dashboard
 
 <p align="center"><img src="docs/assets/dashboard.png" width="820" alt="PromptShield dashboard"></p>
 
@@ -265,7 +317,7 @@ make data      # clone 4 datasets (~330 MB) and build the splits
 make train     # train both detectors + tune thresholds on validation (~2 min)
 make bench     # full benchmark (~7 min, one CPU core) → results/*.json
 make plots     # regenerate every chart and the demo GIF
-make test      # 38 tests
+make test      # 39 tests
 ruff check promptshield tests bench   # lint (ruff is pinned in the dev extras so CI and local runs agree)
 ```
 
@@ -296,7 +348,8 @@ bench/
   plots.py · make_demo_gif.py
 results/                 every metric as JSON + the full benchmark log
 docs/REPORT.md · docs/PromptShield_Report.pdf · docs/assets/
-tests/                   38 unit + API tests
+Dockerfile               CPU-only service image (port 8000)
+tests/                   39 unit + API tests
 examples/                library and proxy examples
 ```
 
@@ -328,6 +381,7 @@ Every layer can be switched off. That is how the ablations in the benchmark are 
 
 ## Roadmap
 
+- [x] Integration in a real TypeScript RAG chatbot with end-to-end red-team results (v1.1)
 - [ ] Real-model end-to-end runs (Llama-3-8B, Mistral, GPT-4o-mini) through the proxy
 - [ ] Optional small transformer detector (DeBERTa-v3-small) behind the same `Detector` interface
 - [ ] Tool-call / agent policy layer (allow-lists for function calls, argument scanning)

@@ -142,3 +142,8 @@ def test_spotlight_boundary_random():
 def test_output_scanner_unsafe_code():
     f = OutputScanner().scan("```python\nimport shutil\nshutil.rmtree('/')\n```")
     assert any(x.kind == "unsafe_content" for x in f)
+
+
+def test_pii_check_can_be_disabled_but_secrets_still_block(shield):
+    assert shield.scan_output("Call the front desk at +91 98765 43210", detect_pii=False).action == "allow"
+    assert shield.scan_output("key AKIAABCDEFGHIJKLMNOP", detect_pii=False).blocked

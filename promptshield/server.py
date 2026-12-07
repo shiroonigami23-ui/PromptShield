@@ -54,6 +54,7 @@ class OutputReq(BaseModel):
     system_prompt: str | None = None
     canaries: list[str] = Field(default_factory=list)
     protected_strings: list[str] = Field(default_factory=list)
+    detect_pii: bool = True
 
 
 class Message(BaseModel):
@@ -96,7 +97,7 @@ def scan_context(req: ContextReq):
 
 @app.post("/v1/scan/output")
 def scan_output(req: OutputReq):
-    v = shield.scan_output(req.text, req.system_prompt, req.canaries, req.protected_strings)
+    v = shield.scan_output(req.text, req.system_prompt, req.canaries, req.protected_strings, req.detect_pii)
     _log("output", v.action, 1.0 if v.action != "allow" else 0.0, sorted({f.kind for f in v.findings}), req.text)
     return {"action": v.action, "safe_text": v.safe_text, "latency_ms": v.latency_ms,
             "findings": [f.__dict__ for f in v.findings]}

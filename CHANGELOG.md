@@ -2,6 +2,14 @@
 
 All notable changes to PromptShield are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versioning: [SemVer](https://semver.org/).
 
+## [1.1.0] — 2026-12-07
+
+### Added
+- `detect_pii` option on `scan_output` and `POST /v1/scan/output`: turn PII redaction off for bots that must share contact details; secrets, canaries, prompt leaks and unsafe content are still blocked.
+- `Dockerfile` (CPU-only service image with health check) and a CI job that builds it and probes the API.
+- README: Docker usage, integration pattern for Node / TypeScript backends, and end-to-end red-team results from a real RAG chatbot integration.
+- Test for the PII opt-out (39 tests).
+
 ## [1.0.1] — 2026-12-07
 
 ### Fixed

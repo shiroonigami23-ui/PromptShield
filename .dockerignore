@@ -1,0 +1,10 @@
+external
+data
+results
+docs
+bench
+tests
+examples
+.git
+.github
+**/__pycache__
